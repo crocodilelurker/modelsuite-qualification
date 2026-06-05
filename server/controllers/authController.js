@@ -22,7 +22,8 @@ const registerUser = async (req, res) => {
       name,
       email,
       password: hashedPassword,
-      role,    });
+      role,
+    });
 
     res.status(201).json({
       _id: user._id,
@@ -44,8 +45,11 @@ const loginUser = async (req, res) => {
 
   try {
     const user = await User.findOne({ email });
-
+    // if (!user)
+    //   res.status(400).json({ message: "user not exists" })
+    //in the md file seed credentials donot match wth actual credentials
     if (user && (await bcrypt.compare(password, user.password))) {
+      
       res.json({
         _id: user._id,
         name: user.name,

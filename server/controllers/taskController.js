@@ -41,6 +41,15 @@ const createTask = async (req, res) => {
   const { title, description, status, assignedTo, dueDate } = req.body;
 
   try {
+    //logic for checking date is past or not
+    //dueDate data type is in  wrong compare format 
+
+    const today = new Date();
+    const taskDueDate = new Date(dueDate);
+
+    if (taskDueDate < today) {
+      return res.status(400).json({ message: 'Due date cannot be in the past' });
+    }
     const task = await Task.create({
       title,
       description,
