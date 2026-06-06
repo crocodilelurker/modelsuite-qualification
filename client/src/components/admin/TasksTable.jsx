@@ -94,7 +94,7 @@ const TasksTable = ({ tasks, onEdit, onRefresh }) => {
                 </span>
                 {task.description && (
                   <span className="block truncate" style={{ color: '#4B5563', fontSize: '12px', maxWidth: '240px' }}>
-                    {task.description}
+                    {task.description.replace(/<[^>]+>/g, '')}
                   </span>
                 )}
               </td>

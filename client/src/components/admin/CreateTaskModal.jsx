@@ -1,5 +1,7 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { createTask, fetchTalents } from '../../api/tasks';
+import ReactQuill from 'react-quill-new';
+import 'react-quill-new/dist/quill.snow.css';
 
 const STATUS_OPTIONS = ['Open', 'Claimed', 'Submitted', 'Approved', 'Rejected'];
 
@@ -55,8 +57,13 @@ const CreateTaskModal = ({ onClose, onCreated }) => {
 
           <div className="flex flex-col gap-1.5">
             <label className={labelCls}>Description</label>
-            <textarea name="description" value={form.description} onChange={handleChange}
-              rows={3} placeholder="Describe the task deliverables..." className={inputCls} />
+            <ReactQuill
+              theme="snow"
+              value={form.description}
+              onChange={(value) => setForm((p) => ({ ...p, description: value }))}
+              placeholder="Describe the task deliverables..."
+              className="rich-text-editor"
+            />
           </div>
 
           <div className="grid grid-cols-2 gap-4">

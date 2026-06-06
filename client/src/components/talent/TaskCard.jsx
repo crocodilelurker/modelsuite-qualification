@@ -1,4 +1,4 @@
-﻿import { claimTask } from '../../api/talent';
+import { claimTask } from '../../api/talent';
 
 const STATUS_CLASS = {
   Open:      'status-badge-Open',
@@ -34,7 +34,10 @@ const TaskCard = ({ task, showClaimButton = false, onClaimed }) => {
 
       
       {task.description && (
-        <p className="text-[13px] text-text-muted leading-relaxed">{task.description}</p>
+        <div 
+          className="text-[13px] text-text-muted leading-relaxed quill-content"
+          dangerouslySetInnerHTML={{ __html: task.description }}
+        />
       )}
 
       {/* Meta row */}
