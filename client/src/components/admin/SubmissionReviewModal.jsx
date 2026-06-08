@@ -25,11 +25,11 @@ const SubmissionReviewModal = ({ submission, onClose, onReviewed }) => {
   return (
     <div className="fixed inset-0 bg-black/65 backdrop-blur-sm flex items-center justify-center z-200 p-6"
       onClick={onClose}>
-      <div className="bg-bg-card border border-border rounded-xl w-full max-w-lg shadow-[0_32px_80px_rgba(0,0,0,0.6)] animate-modal-in"
+      <div className="bg-bg-card border border-border rounded-xl w-full max-w-lg shadow-[0_32px_80px_rgba(0,0,0,0.6)] animate-modal-in max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}>
 
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-border">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-border shrink-0">
           <h2 className="text-[17px] font-semibold text-text-primary">Review Submission</h2>
           <button onClick={onClose}
             className="bg-transparent border-none text-text-muted text-base cursor-pointer px-2 py-1 rounded-md hover:bg-bg-hover hover:text-text-primary transition-all">
@@ -37,7 +37,7 @@ const SubmissionReviewModal = ({ submission, onClose, onReviewed }) => {
           </button>
         </div>
 
-        <div className="p-6 flex flex-col gap-5">
+        <div className="p-6 flex-1 overflow-y-auto flex flex-col gap-5">
 
           {/* Task info */}
           <div className="bg-bg-surface rounded-lg px-4 py-3.5 border border-border">
